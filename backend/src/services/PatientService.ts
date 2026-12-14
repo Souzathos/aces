@@ -28,7 +28,7 @@ export class PatientService {
       throw new NotFoundError("User not found");
     }
 
-    const createdPatient = await patientRepo.create({ cpf, bloodType, user } as Patient);
+    const createdPatient = await patientRepo.create({ cpf, bloodType: bloodType ?? null, user } as Patient);
     const safe = passwordHandler(createdPatient.user);
 
     return { ...createdPatient, user: safe };
